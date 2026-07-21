@@ -1,0 +1,484 @@
+:root {
+    --bg: #faf6f1;
+    --bg-alt: #f2e9de;
+    --surface: #fffaf5;
+    --surface-strong: #ffffff;
+    --text: #3f312c;
+    --muted: #6d5b53;
+    --accent: #bb6d4a;
+    --accent-dark: #915238;
+    --border: #e8d8c6;
+    --shadow: 0 12px 35px rgba(99, 77, 67, 0.10);
+    --radius: 22px;
+    --radius-sm: 16px;
+    --max-width: 1180px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(var(--max-width), calc(100% - 2rem));
+    margin: 0 auto;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250, 246, 241, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(232, 216, 198, 0.7);
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 1rem;
+}
+
+.site-brand {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.site-nav a {
+    padding: 0.55rem 0.85rem;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: 0.2s ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--text);
+    background: var(--bg-alt);
+}
+
+.hero,
+.weather-hero {
+    background-size: cover;
+    background-position: center;
+    color: #fff8f2;
+}
+
+.hero {
+    min-height: 78vh;
+    display: grid;
+    align-items: center;
+}
+
+.hero-content {
+    padding: 6rem 0;
+    max-width: 700px;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.92;
+}
+
+.hero h1,
+.page-banner h1,
+.weather-hero h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    line-height: 1.05;
+}
+
+.hero-text,
+.page-copy,
+.weather-hero-summary,
+.section-copy {
+    font-size: 1.05rem;
+    max-width: 700px;
+}
+
+.hero-actions {
+    margin-top: 1.8rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--surface-strong);
+    color: var(--accent-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+.btn-secondary,
+.btn-outline {
+    background: transparent;
+    color: #fff8f2;
+    border-color: rgba(255, 248, 242, 0.55);
+}
+
+.page-banner {
+    padding: 4.5rem 0 1.5rem;
+}
+
+.section {
+    padding: 2rem 0 5rem;
+}
+
+.section-alt {
+    background: linear-gradient(180deg, rgba(242, 233, 222, 0.5), rgba(242, 233, 222, 0.75));
+}
+
+.section-heading {
+    margin-bottom: 1.6rem;
+}
+
+.category-rail {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+}
+
+.category-card:hover {
+    transform: translateY(-3px);
+}
+
+.category-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.category-card-copy {
+    color: var(--muted);
+    flex: 1;
+}
+
+.category-card-link {
+    color: var(--accent-dark);
+    font-weight: 700;
+    margin-top: 1rem;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.info-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.feature-list,
+.menu-list {
+    padding-left: 1.2rem;
+    margin: 0.8rem 0 0;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.3rem;
+    align-items: start;
+}
+
+.card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    align-self: start;
+}
+
+.card-image-wrap {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #eadbca;
+}
+
+.card-image {
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.15rem 1.15rem 1.35rem;
+}
+
+.card-kicker {
+    margin: 0 0 0.45rem;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.card-title {
+    margin: 0 0 0.7rem;
+    font-size: 1.35rem;
+    line-height: 1.2;
+}
+
+.card-meta {
+    margin: 0.3rem 0;
+    color: var(--muted);
+}
+
+.expand-toggle {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+.expandable-card .card-body,
+.expandable-card .card-image-wrap {
+    position: relative;
+    z-index: 1;
+}
+
+.card-expand-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-top: 1px solid transparent;
+}
+
+.card.is-open .card-expand-content {
+    border-top-color: var(--border);
+}
+
+.expanded-section {
+    padding: 1.2rem;
+}
+
+.expanded-description {
+    margin-top: 0;
+}
+
+.media-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 1rem 0 1.25rem;
+}
+
+.media-card {
+    background: #f6ede4;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+.media-card p {
+    margin: 0;
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.expanded-split {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.detail-image {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.weather-hero {
+    min-height: 62vh;
+    display: grid;
+    align-items: end;
+}
+
+.weather-hero-inner {
+    padding: 5rem 0 3rem;
+}
+
+.weather-stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.weather-stat {
+    background: rgba(255, 248, 242, 0.16);
+    border: 1px solid rgba(255, 248, 242, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    backdrop-filter: blur(8px);
+}
+
+.weather-stat-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+    opacity: 0.92;
+}
+
+.weather-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.weather-card .weather-card-header {
+    padding: 1.05rem 1.15rem 0;
+}
+
+.message {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.15rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.25rem;
+}
+
+.message-warning {
+    border-left: 5px solid var(--accent);
+}
+
+.site-footer {
+    padding: 2rem 0 3rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (max-width: 1024px) {
+    .category-rail,
+    .card-grid,
+    .weather-card-grid,
+    .two-column,
+    .expanded-split,
+    .weather-stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .media-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .site-header-inner,
+    .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        min-height: 68vh;
+    }
+
+    .category-rail,
+    .card-grid,
+    .weather-card-grid,
+    .two-column,
+    .expanded-split,
+    .weather-stat-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
